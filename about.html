@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil · Gerónimo Ordóñez Navarro</title>
+<meta name="description" content="Perfil extendido de Gerónimo Ordóñez Navarro: neurociencia de sistemas, física computacional, simulación diferenciable y datos en producción.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header><div class="header-inner">
+  <div class="brand">
+    <span class="name-mark">G. Ordóñez Navarro</span>
+    <span class="brand-role">ML Engineer</span>
+  </div>
+  <div class="header-right">
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="navHome"></a>
+      <a href="index.html#projects" data-i18n="navProjects"></a>
+      <a href="index.html#contact" data-i18n="navContact"></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div></header>
+
+<section class="page-hero"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span><span data-i18n="backHome"></span></a>
+  <div class="eyebrow" data-i18n="pageEyebrow"></div>
+  <h1 data-i18n="aboutTitle"></h1>
+  <p class="lede" data-i18n="aboutLede"></p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="prose-grid">
+    <div class="prose">
+      <div id="about-prose"></div>
+      <div id="principles-block"></div>
+    </div>
+    <aside class="side">
+      <div class="side-card accent" id="side-now"></div>
+      <div class="side-card" id="side-facts"></div>
+      <div class="side-card" id="side-focus"></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="background"><div class="wrap">
+  <div class="section-head"><span class="sec-no">·</span><h2 data-i18n="backgroundHeading"></h2><span class="sec-rule"></span></div>
+  <div class="grid-2">
+    <div class="list-block"><h4 data-i18n="educationLabel"></h4><div id="edu-list-a"></div></div>
+    <div class="list-block"><h4 data-i18n="languagesLabel"></h4><div id="lang-list-a"></div></div>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <h2 data-i18n="contactHeading"></h2>
+  <p class="tagline" data-i18n="contactTagline"></p>
+  <div class="contact-row">
+    <div class="contact-item"><span class="tb-label" data-i18n="emailLabel"></span><a href="mailto:gerordnav@gmail.com">gerordnav@gmail.com</a></div>
+    <div class="contact-item"><span class="tb-label" data-i18n="locationLabel"></span><span>CDMX / Querétaro</span></div>
+    <div class="contact-item"><span class="tb-label">GitHub</span><a href="https://ordnav.github.io" target="_blank" rel="noopener">ordnav.github.io</a></div>
+    <div class="contact-item"><span class="tb-label">LinkedIn</span><a href="#">linkedin.com/in/TBD</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Gerónimo Ordóñez Navarro</span><span data-i18n="footNote"></span></div>
+</div></footer>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

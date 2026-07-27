@@ -3,113 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerónimo Ordóñez Navarro — ML Engineer</title>
+<title>Gerónimo Ordóñez Navarro · ML Engineer</title>
+<meta name="description" content="ML Engineer con base en neurociencia de sistemas y física computacional. Simulación diferenciable, pipelines geoespaciales a escala industrial y machine learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#F6F5F1;--paper-line:#E4E1D8;--ink:#16233F;--ink-soft:#4A5568;--cyan:#0E7C9B;--brass:#B08D57;--grid-line:rgba(22,35,63,.06);--nn-node:rgba(22,35,63,.12);--nn-edge:rgba(22,35,63,.05);--nn-fire:rgba(22,35,63,.35);--nn-spike:rgba(22,35,63,.45)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.6;font-size:16px}
-h1,h2,h3{font-family:'Spectral',serif;font-weight:500;letter-spacing:-.01em}
-.mono{font-family:'IBM Plex Mono',monospace}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
-
-header{position:sticky;top:0;z-index:50;background:rgba(246,245,241,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--paper-line)}
-.header-inner{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;max-width:1080px;margin:0 auto}
-.header-inner .name-mark{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-.lang-toggle{display:flex;gap:4px;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
-.lang-toggle button{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.05em;padding:6px 12px;background:transparent;border:none;cursor:pointer;color:var(--ink);opacity:.5}
-.lang-toggle button.active{background:var(--ink);color:var(--paper);opacity:1}
-
-.hero{position:relative;padding:96px 0 80px;border-bottom:1px solid var(--paper-line);overflow:hidden;min-height:480px}
-#nn-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0.2}
-.hero .wrap{position:relative;z-index:2}
-.sim-label{position:absolute;bottom:12px;right:16px;z-index:3;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--ink-soft);opacity:.5}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.eyebrow::before{content:"◈"}
-.hero h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.05;max-width:780px;margin-bottom:22px}
-.hero .tagline{font-size:1.15rem;color:var(--ink-soft);max-width:620px;margin-bottom:36px}
-.hero .cta-row{display:flex;gap:16px;flex-wrap:wrap}
-.btn{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.03em;padding:13px 24px;border-radius:3px;display:inline-block;cursor:pointer;border:1px solid var(--ink);background:var(--paper)}
-.btn-primary{background:var(--ink);color:var(--paper)}.btn-primary:hover{background:var(--cyan);border-color:var(--cyan);text-decoration:none}
-.btn-ghost{background:var(--paper);color:var(--ink)}.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none}
-
-section{padding:72px 0}
-.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;border-bottom:1px solid var(--ink);padding-bottom:14px}
-.section-head .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass);letter-spacing:.08em}
-.section-head h2{font-size:1.9rem}
-
-.about p{max-width:700px;color:var(--ink-soft);margin-bottom:16px;font-size:1.02rem}
-.about p:last-child{margin-bottom:0}
-
-/* ---- Experience timeline + skills grid ---- */
-.exp-skills-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
-.timeline{position:relative;padding-left:32px}
-.timeline::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:var(--paper-line)}
-.tl-item{position:relative;margin-bottom:28px}
-.tl-item:last-child{margin-bottom:0}
-.tl-item::before{content:"";position:absolute;left:-32px;top:6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--cyan);background:var(--paper);z-index:1}
-.tl-item.current::before{background:var(--cyan)}
-.tl-title{font-weight:600;font-size:.98rem;margin-bottom:2px}
-.tl-company{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--ink-soft);letter-spacing:.03em}
-.tl-dates{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--brass);margin-bottom:6px}
-.tl-bullets{list-style:none;margin:0}
-.tl-bullets li{font-size:.86rem;color:var(--ink-soft);padding-left:12px;position:relative;margin-bottom:3px}
-.tl-bullets li::before{content:"·";position:absolute;left:0;color:var(--cyan);font-weight:700}
-
-.skills-panel .sp-heading{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:10px;margin-top:24px}
-.skills-panel .sp-heading:first-child{margin-top:0}
-.chip-grid{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:4px 10px;border:1px solid var(--paper-line);border-radius:2px;color:var(--ink-soft);background:#FBFAF7}
-.chip.accent{border-color:var(--cyan);color:var(--cyan)}
-
-/* ---- Projects ---- */
-.projects-parallel{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.parallel-col .col-heading{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:6px;margin-top:28px}
-.parallel-col .col-heading:first-child{margin-top:0}
-.pcard{border:1px solid var(--ink);background:#FBFAF7;padding:22px 24px;margin-bottom:18px}
-.pcard-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.pcard h3{font-size:1.15rem}
-.pcard .badge{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.05em;color:var(--paper);background:var(--ink);padding:3px 7px;border-radius:2px;white-space:nowrap;text-transform:uppercase}
-.pcard .problem{color:var(--ink-soft);font-size:.92rem;margin-bottom:12px}
-.pcard-highlights{list-style:none;margin-bottom:12px}
-.pcard-highlights li{font-size:.88rem;color:var(--ink-soft);padding-left:14px;position:relative;margin-bottom:5px}
-.pcard-highlights li::before{content:"—";position:absolute;left:0;color:var(--cyan)}
-.stack-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.stack-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 8px;border:1px solid var(--paper-line);border-radius:2px;color:var(--ink-soft)}
-.tech-badge{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em;color:var(--ink-soft);border:1px solid var(--paper-line);padding:3px 8px 3px 6px;border-radius:2px}
-.tech-badge .mark{width:12px;height:12px;border-radius:50%;background:#76B900;display:inline-block;flex-shrink:0}
-.roadmap-box{margin-top:12px;padding:10px 12px;border-left:2px solid var(--brass);background:rgba(176,141,87,.06)}
-.roadmap-box .rm-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--brass);text-transform:uppercase;margin-bottom:6px;display:block}
-.roadmap-box ul{list-style:none}.roadmap-box li{font-size:.86rem;color:var(--ink-soft);margin-bottom:3px}.roadmap-box li::before{content:"◦ ";color:var(--brass)}
-.neuro-col .pcard{border-color:var(--cyan);background:#F7FBFC}
-.neuro-col .pcard .badge{background:var(--cyan)}
-
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.list-block h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
-.list-item{margin-bottom:16px}.list-item .primary{font-weight:500}.list-item .secondary{color:var(--ink-soft);font-size:.92rem}
-
-footer{border-top:1px solid var(--ink);padding:56px 0 40px}
-footer h2{margin-bottom:12px}footer .tagline{color:var(--ink-soft);margin-bottom:28px;max-width:520px}
-.contact-row{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:40px}
-.contact-item .tb-label{display:block;margin-bottom:4px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--brass);text-transform:uppercase}
-.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--paper-line);font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);flex-wrap:wrap;gap:12px}
-
-[data-i18n]{transition:opacity .15s ease}
-@media(max-width:720px){.projects-parallel,.exp-skills-grid{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr;gap:32px}.header-inner{padding:14px 20px}.wrap{padding:0 20px}}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}#nn-canvas{display:none}}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header><div class="header-inner">
-  <span class="name-mark">G. ORDÓÑEZ NAVARRO</span>
-  <div class="lang-toggle" role="group" aria-label="Language selector">
-    <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
-    <button id="btn-en" onclick="setLang('en')">EN</button>
+  <div class="brand">
+    <span class="name-mark">G. Ordóñez Navarro</span>
+    <span class="brand-role">ML Engineer</span>
+  </div>
+  <div class="header-right">
+    <nav class="nav-links">
+      <a href="#projects" data-i18n="navProjects"></a>
+      <a href="about.html" data-i18n="navAbout"></a>
+      <a href="#contact" data-i18n="navContact"></a>
+      <a href="v2.html" data-i18n="navEditorial"></a>
+      <a href="v3.html" data-i18n="navConnectome"></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
   </div>
 </div></header>
 
@@ -120,21 +39,31 @@ footer h2{margin-bottom:12px}footer .tagline{color:var(--ink-soft);margin-bottom
     <div class="eyebrow" data-i18n="eyebrow"></div>
     <h1 data-i18n="heroName"></h1>
     <p class="tagline" data-i18n="heroTagline"></p>
+    <div class="hero-meta">
+      <div class="m"><span class="m-k" data-i18n="metaFocusK"></span><span class="m-v" data-i18n="metaFocusV"></span></div>
+      <div class="m"><span class="m-k" data-i18n="metaBaseK"></span><span class="m-v" data-i18n="metaBaseV"></span></div>
+      <div class="m"><span class="m-k" data-i18n="metaStatusK"></span><span class="m-v live" data-i18n="metaStatusV"></span></div>
+    </div>
     <div class="cta-row">
-      <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects"></a>
+      <a href="#projects" class="btn btn-primary"><span data-i18n="ctaProjects"></span><span class="arw">→</span></a>
       <a href="mailto:gerordnav@gmail.com" class="btn btn-ghost" data-i18n="ctaContact"></a>
     </div>
   </div>
 </section>
 
 <section class="about"><div class="wrap">
-  <div class="section-head"><span class="tag">01</span><h2 data-i18n="aboutHeading"></h2></div>
-  <p data-i18n="aboutP1"></p>
-  <p data-i18n="aboutP2"></p>
+  <div class="section-head"><span class="sec-no">01</span><h2 data-i18n="aboutHeading"></h2><span class="sec-rule"></span></div>
+  <div class="about-grid">
+    <p data-i18n="aboutP1"></p>
+    <p data-i18n="aboutP2"></p>
+  </div>
+  <div class="about-more">
+    <a href="about.html" class="link-arrow"><span data-i18n="aboutMoreLink"></span><span class="arw">→</span></a>
+  </div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="section-head"><span class="tag">02</span><h2 data-i18n="expHeading"></h2></div>
+  <div class="section-head"><span class="sec-no">02</span><h2 data-i18n="expHeading"></h2><span class="sec-rule"></span></div>
   <div class="exp-skills-grid">
     <div class="timeline" id="timeline"></div>
     <div class="skills-panel" id="skills-panel"></div>
@@ -142,7 +71,7 @@ footer h2{margin-bottom:12px}footer .tagline{color:var(--ink-soft);margin-bottom
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="section-head"><span class="tag">03</span><h2 data-i18n="projectsHeading"></h2></div>
+  <div class="section-head"><span class="sec-no">03</span><h2 data-i18n="projectsHeading"></h2><span class="sec-rule"></span></div>
   <div class="projects-parallel">
     <div class="parallel-col tech-col">
       <div class="col-heading" data-i18n="industrialLabel"></div>
@@ -157,182 +86,27 @@ footer h2{margin-bottom:12px}footer .tagline{color:var(--ink-soft);margin-bottom
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="section-head"><span class="tag">04</span><h2 data-i18n="backgroundHeading"></h2></div>
+<section id="background"><div class="wrap">
+  <div class="section-head"><span class="sec-no">04</span><h2 data-i18n="backgroundHeading"></h2><span class="sec-rule"></span></div>
   <div class="grid-2">
     <div class="list-block"><h4 data-i18n="educationLabel"></h4><div id="education-list"></div></div>
     <div class="list-block"><h4 data-i18n="languagesLabel"></h4><div id="languages-list"></div></div>
   </div>
 </div></section>
 
-<footer><div class="wrap">
+<footer id="contact"><div class="wrap">
   <h2 data-i18n="contactHeading"></h2>
   <p class="tagline" data-i18n="contactTagline"></p>
   <div class="contact-row">
-    <div class="contact-item"><span class="tb-label mono" data-i18n="emailLabel"></span><a href="mailto:gerordnav@gmail.com" class="mono">gerordnav@gmail.com</a></div>
-    <div class="contact-item"><span class="tb-label mono" data-i18n="locationLabel"></span><span class="mono">CDMX / Querétaro</span></div>
-    <div class="contact-item"><span class="tb-label mono">GITHUB</span><a href="#" class="mono">github.com/TBD</a></div>
-    <div class="contact-item"><span class="tb-label mono">LINKEDIN</span><a href="#" class="mono">linkedin.com/in/TBD</a></div>
+    <div class="contact-item"><span class="tb-label" data-i18n="emailLabel"></span><a href="mailto:gerordnav@gmail.com">gerordnav@gmail.com</a></div>
+    <div class="contact-item"><span class="tb-label" data-i18n="locationLabel"></span><span>CDMX / Querétaro</span></div>
+    <div class="contact-item"><span class="tb-label">GitHub</span><a href="https://ordnav.github.io" target="_blank" rel="noopener">ordnav.github.io</a></div>
+    <div class="contact-item"><span class="tb-label">LinkedIn</span><a href="https://www.linkedin.com/in/ger%C3%B3nimo-ordo%C3%B1ez-navarro-34247414a/" target="_blank" rel="noopener">linkedin.com/in/gerónimo-ordóñez-navarro</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 Gerónimo Ordóñez Navarro</span><span data-i18n="footNote"></span></div>
 </div></footer>
 
-<script>
-const C={
-es:{
-simLabel:"Spiking neural network · simulación en vivo",
-eyebrow:"ML Engineer · Neural Systems",
-heroName:"Gerónimo Ordóñez Navarro",
-heroTagline:"ML Engineer con base en neurociencia de sistemas y física computacional. Construyo motores de simulación diferenciable, pipelines de datos a escala industrial (190M+ puntos) y herramientas de machine learning para problemas que cruzan disciplinas.",
-ctaProjects:"Ver proyectos",ctaContact:"Escribir un correo",
-aboutHeading:"Sobre mí",
-aboutP1:"Elegí estudiar neurociencia de sistemas porque quería entender cómo se organizan y computan los sistemas neurales — biológicos y artificiales. Eso me llevó a construir redes neuronales desde la tesis de licenciatura, a especializarme en ecuaciones diferenciales y mecánica hamiltoniana como lenguaje de modelado, y a diseñar mi propio motor de simulación física distribuida. La ingeniería en mecatrónica fue el vehículo formal; la neurociencia, la física y el machine learning son las herramientas que elegí dominar.",
-aboutP2:"En paralelo, llevo ocho años trabajando con datos en producción — desde análisis electoral y georreferenciación hasta pipelines geoespaciales que procesan más de 190 millones de puntos. Esa experiencia de hacer que los sistemas funcionen a la escala real, no solo en el paper, es lo que distingue mi trabajo de investigación pura.",
-expHeading:"Experiencia y Stack",
-projectsHeading:"Proyectos",industrialLabel:"Industrial",academicLabel:"R&D",neuroLabel:"Systems Neuroscience",
-backgroundHeading:"Formación",educationLabel:"Educación",languagesLabel:"Idiomas",
-contactHeading:"Contacto",contactTagline:"Disponible para conversar sobre oportunidades en ML engineering, geoespacial, o cómputo cuántico.",
-emailLabel:"Correo",locationLabel:"Ubicación",footNote:"Sitio construido con HTML/CSS/JS puro — sin frameworks.",
-education:[
-  {primary:"Lic. en Ingeniería en Mecatrónica",secondary:"Universidad Anáhuac México — 2024"},
-  {primary:"Diplomado en Robótica Aplicada",secondary:"ARACT · UNAM — 2020"},
-  {primary:"Diplomado en Neurociencias Computacionales",secondary:"Neuromatch Academy — 2022"},
-],
-languages:[{primary:"Inglés",secondary:"Bilingüe — CAE C1"},{primary:"Francés",secondary:"Intermedio — DELF A2"}],
-jobs:[
-  {title:"Desarrollador Geoespacial",company:"Traxión",dates:"May 2026 — Actual",current:true,bullets:["Sistema de monitoreo en tiempo real para alertas de rutas y reportes de calidad","Recálculo de rutas para afinado de cotizaciones y pagos","Ingeniería de datos geoespaciales","Stack: Python, PowerShell, SQL, PHP, Java, Angular"]},
-  {title:"Arquitecto en Soluciones Geoespaciales",company:"GeoEarth",dates:"Sept 2025 — May 2026",bullets:["Análisis y manipulación de nubes de puntos LiDAR aéreos y terrestres","Gemelos Digitales Industriales (NVIDIA Omniverse)","Diseño e implementación del sistema integral de gestión de calidad (ISO 9001:2015)","Modelado de contaminantes (WRF + CALPUFF) y prototipos robóticos IIoT"]},
-  {title:"Líder de equipo Maker",company:"Aerobot Summer Camp · CDMX",dates:"Verano 2025",bullets:["Gestión de actividades pedagógicas de robótica para niños de 7 a 17 años","Control de inventario y contacto con clientes y proveedores"]},
-  {title:"Ingeniero de Sitio (Freelance)",company:"Abyssal Solutions",dates:"Ago 2024 — May 2025",bullets:["Levantamientos en planta para sistemas HVAC","Verificación de instalaciones para control de calidad"]},
-  {title:"Analista de Datos Jr",company:"American Express",dates:"Ago 2021 — Ene 2022",bullets:["Migración de sistema de reportaje de Excel a Power BI para compliance (Metodología Ágil)"]},
-  {title:"Analista de Base de Datos",company:"Campaña Mikel Arriola · Georreferenciación",dates:"Ene — Jul 2018",bullets:["Visualización, análisis estadístico de datos electorales en R/Python","Herramienta interactiva de resultados electorales en vivo"]},
-],
-skillGroups:[
-  {label:"Lenguajes",items:["Python","R","SQL","PowerShell","PHP","Java"],accents:["Python","SQL"]},
-  {label:"ML / Simulación",items:["JAX","Equinox","Diffrax","PyTorch","YOLOv8","MediaPipe"],accents:["JAX","Equinox","Diffrax"]},
-  {label:"Frameworks / Herramientas",items:["Angular","FastAPI","ROS2","Git","Docker","Power BI"],accents:["FastAPI","ROS2"]},
-  {label:"Geoespacial",items:["Open3D","NKSR","NVIDIA Omniverse","LiDAR","WRF","CALPUFF"],accents:["NKSR","NVIDIA Omniverse"]},
-  {label:"Plataformas",items:["Linux/Ubuntu","Windows","Raspberry Pi","OAK-D Lite"],accents:[]},
-],
-industrial:[{title:"NKSR for Industrial Infrastructure",subtitle:"Neural Kernel Surface Reconstruction",badge:"Producción",problem:"Pipeline de reconstrucción neuronal de superficies para nubes de puntos LiDAR a escala industrial, con procesamiento en chunks para datasets que exceden los flujos estándar.",highlights:["Pipeline para datasets que exceden límites estándar de memoria","Aplicado en múltiples proyectos geoespaciales reales (hasta 191M de puntos)"],stack:["Python","Ubuntu","Open3D"],techBadge:"NVIDIA NKSR"}],
-academic:[{title:"MODiPhy",subtitle:"Modular Intelligent Physics Engine",badge:"En desarrollo",problem:"Motor de simulación física distribuida para dinámicas diferenciables y aprendibles, corriendo sobre un cluster de cómputo propio.",highlights:["Núcleo diferenciable: ecuaciones diferenciales neuronales y mecánica hamiltoniana","Arquitectura distribuida: orquestador + workers sobre cluster doméstico"],stack:["JAX","Equinox","Diffrax","FastAPI"],roadmap:["Módulo de Quantum Machine Learning","Módulo de simulación en neurociencia computacional"]},{title:"EPDS",subtitle:"Edge Pedestrian Detection System",badge:"Prototipo",problem:"Sistema de visión computacional para detectar peatones infantiles en tiempo real sobre hardware embebido de bajo costo.",highlights:["Modelo y pipeline optimizados para inferencia en el borde","Arquitectura ROS2 para integración en stacks de robótica/vehículos"],stack:["OAK-D Lite","YOLOv8n","MediaPipe","ROS2"]}],
-neuro:[{title:"Ingeniería inversa del control motor humano",badge:"Titulación",problem:"Modelado del sistema neural de control motriz para aplicaciones clínicas, enfocado en discapacidades motrices de extremidades superiores.",highlights:["Construcción y pre-entreno de una red neuronal artificial que aproxima el sistema de control biológico"],stack:["Redes neuronales","Neuroingeniería clínica"]},{title:"Madurez Matemática en Ingeniería",badge:"Investigación",problem:"Replicación de tesis doctoral de Brian Faulkner: evaluación cuantitativa de habilidades matemáticas en estudiantes de ingeniería vs. demanda real del mercado.",highlights:["Autopercepción de habilidades matemáticas contrastada con necesidades técnicas del mercado laboral"],stack:["Investigación educativa","Análisis cuantitativo"]}],
-},
-en:{
-simLabel:"Spiking neural network · live simulation",
-eyebrow:"ML Engineer · Neural Systems",
-heroName:"Gerónimo Ordóñez Navarro",
-heroTagline:"ML Engineer grounded in systems neuroscience and computational physics. I build differentiable simulation engines, industrial-scale data pipelines (190M+ points), and machine learning tools for problems that cross disciplines.",
-ctaProjects:"View projects",ctaContact:"Send an email",
-aboutHeading:"About",
-aboutP1:"I chose to study systems neuroscience because I wanted to understand how neural systems organize and compute — biological and artificial alike. That led me to build neural networks from my undergraduate thesis, to specialize in differential equations and Hamiltonian mechanics as a modeling language, and to design my own distributed physics simulation engine. Mechatronics engineering was the formal vehicle; neuroscience, physics, and machine learning are the tools I chose to master.",
-aboutP2:"In parallel, I've spent eight years working with data in production — from electoral analytics and georeferencing to geospatial pipelines processing over 190 million points. That experience of making systems work at real scale, not just on paper, is what sets my work apart from pure research.",
-expHeading:"Experience & Stack",
-projectsHeading:"Projects",industrialLabel:"Industrial",academicLabel:"R&D",neuroLabel:"Systems Neuroscience",
-backgroundHeading:"Background",educationLabel:"Education",languagesLabel:"Languages",
-contactHeading:"Contact",contactTagline:"Open to conversations on ML engineering, geospatial, or quantum computing roles.",
-emailLabel:"Email",locationLabel:"Location",footNote:"Built with plain HTML/CSS/JS — no frameworks.",
-education:[
-  {primary:"B.Sc. in Mechatronics Engineering",secondary:"Universidad Anáhuac México — 2024"},
-  {primary:"Diploma in Applied Robotics",secondary:"ARACT · UNAM — 2020"},
-  {primary:"Diploma in Computational Neuroscience",secondary:"Neuromatch Academy — 2022"},
-],
-languages:[{primary:"English",secondary:"Bilingual — CAE C1"},{primary:"French",secondary:"Intermediate — DELF A2"}],
-jobs:[
-  {title:"Geospatial Developer",company:"Traxión",dates:"May 2026 — Present",current:true,bullets:["Real-time monitoring system for route alerts and quality reports","Route recalculation for quotation and payment refinement","Geospatial data engineering","Stack: Python, PowerShell, SQL, PHP, Java, Angular"]},
-  {title:"Geospatial Solutions Architect",company:"GeoEarth",dates:"Sept 2025 — May 2026",bullets:["Analysis and manipulation of airborne and terrestrial LiDAR point clouds","Industrial Digital Twins (NVIDIA Omniverse)","Designed and implemented the full Quality Management System (ISO 9001:2015)","Contaminant modeling (WRF + CALPUFF) and industrial IoT/robotic prototypes"]},
-  {title:"Maker Team Leader",company:"Aerobot Summer Camp · CDMX",dates:"Summer 2025",bullets:["Managed robotics pedagogy for kids ages 7–17","Inventory control and client/supplier coordination"]},
-  {title:"Site Engineer (Freelance)",company:"Abyssal Solutions",dates:"Aug 2024 — May 2025",bullets:["On-site surveys for HVAC systems","Infrastructure verification for quality control"]},
-  {title:"Junior Data Analyst",company:"American Express",dates:"Aug 2021 — Jan 2022",bullets:["Migrated reporting system from Excel to Power BI for compliance (Agile Methodology)"]},
-  {title:"Database Analyst",company:"Mikel Arriola Campaign · Georeferencing",dates:"Jan — Jul 2018",bullets:["Visualization and statistical analysis of electoral data in R/Python","Live interactive tool for election results"]},
-],
-skillGroups:[
-  {label:"Languages",items:["Python","R","SQL","PowerShell","PHP","Java"],accents:["Python","SQL"]},
-  {label:"ML / Simulation",items:["JAX","Equinox","Diffrax","PyTorch","YOLOv8","MediaPipe"],accents:["JAX","Equinox","Diffrax"]},
-  {label:"Frameworks / Tools",items:["Angular","FastAPI","ROS2","Git","Docker","Power BI"],accents:["FastAPI","ROS2"]},
-  {label:"Geospatial",items:["Open3D","NKSR","NVIDIA Omniverse","LiDAR","WRF","CALPUFF"],accents:["NKSR","NVIDIA Omniverse"]},
-  {label:"Platforms",items:["Linux/Ubuntu","Windows","Raspberry Pi","OAK-D Lite"],accents:[]},
-],
-industrial:[{title:"NKSR for Industrial Infrastructure",subtitle:"Neural Kernel Surface Reconstruction",badge:"Production",problem:"Neural surface reconstruction pipeline for industrial-scale LiDAR point clouds, with chunked processing for datasets exceeding standard workflows.",highlights:["Pipeline for datasets exceeding standard memory limits","Applied across multiple real-world geospatial projects (up to 191M points)"],stack:["Python","Ubuntu","Open3D"],techBadge:"NVIDIA NKSR"}],
-academic:[{title:"MODiPhy",subtitle:"Modular Intelligent Physics Engine",badge:"In development",problem:"A distributed physics simulation engine for differentiable, learnable dynamics, running across a home compute cluster.",highlights:["Differentiable core: neural differential equations and Hamiltonian mechanics","Distributed architecture: orchestrator + workers over a home cluster"],stack:["JAX","Equinox","Diffrax","FastAPI"],roadmap:["Quantum Machine Learning module","Computational neuroscience simulation module"]},{title:"EPDS",subtitle:"Edge Pedestrian Detection System",badge:"Prototype",problem:"A computer vision system for detecting child pedestrians in real time on low-cost embedded hardware.",highlights:["Model and pipeline optimized for edge inference","ROS2-based architecture for robotics/vehicle stack integration"],stack:["OAK-D Lite","YOLOv8n","MediaPipe","ROS2"]}],
-neuro:[{title:"Reverse Engineering Human Motor Control",badge:"Thesis",problem:"Modeling the neural motor control system for clinical applications, focused on upper-limb motor impairments.",highlights:["Construction and pre-training of an artificial neural network approximating the biological control system"],stack:["Neural networks","Clinical neuroengineering"]},{title:"Mathematical Maturity in Engineering",badge:"Research",problem:"Replication of Brian Faulkner's doctoral thesis: quantitative evaluation of math skills in engineering students vs. real market demand.",highlights:["Self-perceived math abilities contrasted with actual technical labor-market needs"],stack:["Educational research","Quantitative analysis"]}],
-}};
-
-let currentLang='es';
-
-function pcardHTML(p,extra){
-  return `<div class="pcard"><div class="pcard-head"><h3>${p.title}${p.subtitle?`<br><span style="font-size:.7em;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace">${p.subtitle}</span>`:''}</h3><span class="badge">${p.badge}</span></div><p class="problem">${p.problem}</p><ul class="pcard-highlights">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul><div class="stack-tags">${p.stack.map(s=>`<span class="stack-tag mono">${s}</span>`).join('')}${p.techBadge?`<span class="tech-badge"><span class="mark"></span>${p.techBadge}</span>`:''}</div>${p.roadmap?`<div class="roadmap-box"><span class="rm-label">${extra.rl}</span><ul>${p.roadmap.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}</div>`;
-}
-
-function renderTimeline(lang){
-  document.getElementById('timeline').innerHTML=C[lang].jobs.map(j=>`
-    <div class="tl-item${j.current?' current':''}">
-      <div class="tl-title">${j.title}</div>
-      <div class="tl-company">${j.company}</div>
-      <div class="tl-dates">${j.dates}</div>
-      <ul class="tl-bullets">${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
-    </div>`).join('');
-}
-
-function renderSkills(lang){
-  document.getElementById('skills-panel').innerHTML=C[lang].skillGroups.map(g=>`
-    <div class="sp-heading">${g.label}</div>
-    <div class="chip-grid">${g.items.map(i=>`<span class="chip${g.accents.includes(i)?' accent':''}">${i}</span>`).join('')}</div>
-  `).join('');
-}
-
-function render(lang){
-  const rl=lang==='es'?'En construcción sobre este núcleo':'Building on this core';
-  document.getElementById('industrial-list').innerHTML=C[lang].industrial.map(p=>pcardHTML(p,{rl})).join('');
-  document.getElementById('academic-list').innerHTML=C[lang].academic.map(p=>pcardHTML(p,{rl})).join('');
-  document.getElementById('neuro-list').innerHTML=C[lang].neuro.map(p=>pcardHTML(p,{rl})).join('');
-  document.getElementById('education-list').innerHTML=C[lang].education.map(e=>`<div class="list-item"><div class="primary">${e.primary}</div><div class="secondary">${e.secondary}</div></div>`).join('');
-  document.getElementById('languages-list').innerHTML=C[lang].languages.map(l=>`<div class="list-item"><div class="primary">${l.primary}</div><div class="secondary">${l.secondary}</div></div>`).join('');
-  renderTimeline(lang);
-  renderSkills(lang);
-}
-
-function setLang(lang){
-  currentLang=lang;document.documentElement.lang=lang;
-  document.getElementById('btn-es').classList.toggle('active',lang==='es');
-  document.getElementById('btn-en').classList.toggle('active',lang==='en');
-  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=C[lang][el.getAttribute('data-i18n')]});
-  render(lang);
-}
-setLang('es');
-
-/* ---- Spiking neural network (dark navy palette) ---- */
-(function(){
-  const canvas=document.getElementById('nn-canvas');
-  const ctx=canvas.getContext('2d');
-  let W,H,dpr;const NODES=[],EDGES=[],SPIKES=[];const NC=55,ED=180;
-
-  function resize(){dpr=window.devicePixelRatio||1;W=canvas.parentElement.offsetWidth;H=canvas.parentElement.offsetHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-  window.addEventListener('resize',()=>{resize();init()});resize();
-
-  function init(){
-    NODES.length=0;EDGES.length=0;SPIKES.length=0;
-    for(let i=0;i<NC;i++)NODES.push({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*2.5,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,firing:0});
-    for(let i=0;i<NODES.length;i++)for(let j=i+1;j<NODES.length;j++){const dx=NODES[i].x-NODES[j].x,dy=NODES[i].y-NODES[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<ED)EDGES.push({a:i,b:j,d})}
-  }
-  init();
-
-  let lastSpike=0;
-  function frame(t){
-    ctx.clearRect(0,0,W,H);
-    NODES.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;n.firing=Math.max(0,n.firing-.015)});
-    // edges — light grey, warm tint on fire
-    EDGES.forEach(e=>{const a=NODES[e.a],b=NODES[e.b],bright=Math.max(a.firing,b.firing);ctx.strokeStyle=`rgba(120,120,130,${.15+bright*.35})`;ctx.lineWidth=.5+bright*1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
-    // fire spikes
-    if(t-lastSpike>600+Math.random()*800){lastSpike=t;const si=Math.floor(Math.random()*NODES.length);NODES[si].firing=1;const vis=new Set([si]),q=[si];let d=0;while(q.length&&d<6){const nx=[];q.forEach(ni=>{EDGES.forEach(e=>{let nb=-1;if(e.a===ni&&!vis.has(e.b))nb=e.b;if(e.b===ni&&!vis.has(e.a))nb=e.a;if(nb>=0){vis.add(nb);nx.push(nb);SPIKES.push({from:ni,to:nb,progress:0,speed:.012+Math.random()*.008})}})});q.length=0;q.push(...nx);d++}}
-    // animate spikes — grey pulse
-    for(let i=SPIKES.length-1;i>=0;i--){const s=SPIKES[i];s.progress+=s.speed;if(s.progress>=1){NODES[s.to].firing=1;SPIKES.splice(i,1);continue}const a=NODES[s.from],b=NODES[s.to],x=a.x+(b.x-a.x)*s.progress,y=a.y+(b.y-a.y)*s.progress;ctx.fillStyle=`rgba(100,110,120,${.5+.3*Math.sin(s.progress*Math.PI)})`;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}
-    // nodes — grey
-    NODES.forEach(n=>{const g=n.firing;if(g>.01){ctx.fillStyle=`rgba(100,110,120,${g*.2})`;ctx.beginPath();ctx.arc(n.x,n.y,n.r+g*5,0,Math.PI*2);ctx.fill()}ctx.fillStyle=`rgba(100,110,120,${.25+g*.3})`;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill()});
-    requestAnimationFrame(frame);
-  }
-  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(frame);
-})();
-</script>
+<script src="content.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
