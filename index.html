@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerónimo Ordóñez Navarro · ML Engineer</title>
-<meta name="description" content="ML Engineer con base en neurociencia de sistemas y física computacional. Simulación diferenciable, pipelines geoespaciales a escala industrial y machine learning.">
+<title>Gerónimo Ordóñez Navarro · Sistemas neuronales, simulación y gemelos digitales</title>
+<meta name="description" content="Ingeniero en mecatrónica. Modelado y simulación de sistemas neuronales, gemelos digitales 3D y machine learning sobre datos reales. Simulaciones neuronales integradas en el navegador.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,15 +15,15 @@
 <header><div class="header-inner">
   <div class="brand">
     <span class="name-mark">G. Ordóñez Navarro</span>
-    <span class="brand-role">ML Engineer</span>
+    <span class="brand-role">Neural Systems · ML</span>
   </div>
   <div class="header-right">
     <nav class="nav-links">
+      <a href="#lab" data-i18n="navLab"></a>
+      <a href="#course" data-i18n="navCourse"></a>
       <a href="#projects" data-i18n="navProjects"></a>
       <a href="about.html" data-i18n="navAbout"></a>
       <a href="#contact" data-i18n="navContact"></a>
-      <a href="v2.html" data-i18n="navEditorial"></a>
-      <a href="v3.html" data-i18n="navConnectome"></a>
     </nav>
     <div class="lang-toggle" role="group" aria-label="Language selector">
       <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
@@ -32,66 +32,132 @@
   </div>
 </div></header>
 
-<section class="hero">
-  <canvas id="nn-canvas" aria-hidden="true"></canvas>
-  <span class="sim-label mono" data-i18n="simLabel"></span>
-  <div class="wrap">
-    <div class="eyebrow" data-i18n="eyebrow"></div>
-    <h1 data-i18n="heroName"></h1>
-    <p class="tagline" data-i18n="heroTagline"></p>
-    <div class="hero-meta">
-      <div class="m"><span class="m-k" data-i18n="metaFocusK"></span><span class="m-v" data-i18n="metaFocusV"></span></div>
-      <div class="m"><span class="m-k" data-i18n="metaBaseK"></span><span class="m-v" data-i18n="metaBaseV"></span></div>
-      <div class="m"><span class="m-k" data-i18n="metaStatusK"></span><span class="m-v live" data-i18n="metaStatusV"></span></div>
+<section class="hero hero-dark">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="eyebrow"></div>
+      <h1 data-i18n="heroName"></h1>
+      <p class="tagline" data-i18n="heroTagline"></p>
+      <div class="hero-meta">
+        <div class="m"><span class="m-k" data-i18n="metaFocusK"></span><span class="m-v" data-i18n="metaFocusV"></span></div>
+        <div class="m"><span class="m-k" data-i18n="metaBaseK"></span><span class="m-v" data-i18n="metaBaseV"></span></div>
+        <div class="m"><span class="m-k" data-i18n="metaStatusK"></span><span class="m-v live" data-i18n="metaStatusV"></span></div>
+      </div>
+      <div class="cta-row">
+        <a href="#lab" class="btn btn-primary"><span data-i18n="ctaLab"></span><span class="arw">→</span></a>
+        <a href="#projects" class="btn btn-ghost" data-i18n="ctaProjects"></a>
+      </div>
     </div>
-    <div class="cta-row">
-      <a href="#projects" class="btn btn-primary"><span data-i18n="ctaProjects"></span><span class="arw">→</span></a>
-      <a href="mailto:gerordnav@gmail.com" class="btn btn-ghost" data-i18n="ctaContact"></a>
-    </div>
+    <figure class="scope scope-hero">
+      <figcaption class="scope-head"><span class="scope-title" data-i18n="izhTitle"></span><span class="scope-model" id="izh-n"></span>
+        <button class="scope-btn" data-sim-toggle="sim-izh" aria-label="Pausar o reanudar"></button></figcaption>
+      <div class="scope-body" style="--h:380px"><canvas id="sim-izh" role="img" data-i18n-aria="izhAria"></canvas>
+        <span class="tag tag-exc" data-i18n="izhExc"></span><span class="tag tag-inh" data-i18n="izhInh"></span>
+        <span class="tag tag-rate" data-i18n="izhRateTag"></span><span class="tag tag-v" data-i18n="izhVTag"></span></div>
+      <p class="scope-eq" data-i18n="izhEq"></p>
+      <div class="scope-foot">
+        <label class="ctl"><span data-i18n="izhDrive"></span><input type="range" id="izh-drive" min="0.4" max="1.6" step="0.05" value="1"><span class="ctl-v" id="izh-drive-v">1.00×</span></label>
+        <button class="scope-act" id="izh-stim" data-i18n="izhStim"></button>
+        <div class="ro"><span class="ro-k" data-i18n="izhRateK"></span><span class="ro-v" id="izh-rate"></span></div>
+        <div class="ro"><span class="ro-k">t</span><span class="ro-v" id="izh-t"></span></div>
+      </div>
+    </figure>
   </div>
 </section>
 
+<section id="lab" class="labsec"><div class="wrap">
+  <div class="section-head"><span class="sec-no">01</span><h2 data-i18n="labHeading"></h2><span class="sec-rule"></span></div>
+  <p class="lab-intro" data-i18n="labIntro"></p>
+  <div class="lab-grid">
+    <figure class="scope scope-wide">
+      <figcaption class="scope-head"><span class="scope-title" data-i18n="mlTitle"></span><span class="scope-model" data-i18n="mlModel"></span>
+        <button class="scope-btn" data-sim-toggle="sim-ml" aria-label="Pausar o reanudar"></button></figcaption>
+      <div class="scope-body" style="--h:300px"><canvas id="sim-ml" role="img" data-i18n-aria="mlAria"></canvas></div>
+      <p class="scope-eq" data-i18n="mlEq"></p>
+      <div class="scope-foot"><label class="ctl"><span data-i18n="mlCtl"></span><input type="range" id="ml-I" min="0" max="250" step="1" value="100"><span class="ctl-v" id="ml-I-v"></span></label><div class="ro"><span class="ro-k" data-i18n="mlStateK"></span><span class="ro-v" id="ml-state"></span></div><div class="ro"><span class="ro-k" data-i18n="mlFK"></span><span class="ro-v" id="ml-f"></span></div></div>
+      <p class="scope-desc" data-i18n="mlDesc"></p>
+    </figure>
+    <figure class="scope scope-wide">
+      <figcaption class="scope-head"><span class="scope-title" data-i18n="tdseTitle"></span><span class="scope-model" data-i18n="tdseModel"></span>
+        <button class="scope-btn" data-sim-toggle="sim-tdse" aria-label="Pausar o reanudar"></button></figcaption>
+      <div class="scope-body" style="--h:260px"><canvas id="sim-tdse" role="img" data-i18n-aria="tdseAria"></canvas></div>
+      <p class="scope-eq" data-i18n="tdseEq"></p>
+      <div class="scope-foot"><label class="ctl"><span data-i18n="tdseCtl"></span><input type="range" id="tdse-V" min="0" max="1.2" step="0.02" value="0.6"><span class="ctl-v" id="tdse-V-v"></span></label><div class="ro"><span class="ro-k" data-i18n="tdseTK"></span><span class="ro-v" id="tdse-T"></span></div><div class="ro"><span class="ro-k" data-i18n="tdseRK"></span><span class="ro-v" id="tdse-R"></span></div><div class="ro"><span class="ro-k" data-i18n="tdseNK"></span><span class="ro-v" id="tdse-n"></span></div></div>
+      <p class="scope-desc" data-i18n="tdseDesc"></p>
+    </figure>
+  </div>
+  <p class="lab-note" data-i18n="labNote"></p>
+</div></section>
+
+<section id="course" class="feature"><div class="wrap">
+  <div class="section-head"><span class="sec-no">02</span><h2 data-i18n="featHeading"></h2><span class="sec-rule"></span></div>
+  <article class="post">
+    <aside class="post-meta">
+      <span class="post-date" data-i18n="featDate"></span>
+      <div class="post-nums" id="feat-nums"></div>
+      <div class="chip-grid" id="feat-tags"></div>
+    </aside>
+    <div class="post-body">
+      <h3 class="post-title"><a href="https://github.com/ORDNAV/math-physics-notes/blob/main/harness_gpu_course.html" target="_blank" rel="noopener">Harness Engineering and GPU Computing</a></h3>
+      <p class="post-lede" data-i18n="featLede"></p>
+      <ol class="post-parts" id="feat-parts"></ol>
+      <figure class="scope post-sim">
+        <figcaption class="scope-head"><span class="scope-title" data-i18n="rfTitle"></span><span class="scope-model" data-i18n="rfModel"></span></figcaption>
+        <div class="scope-body" style="--h:240px"><canvas id="sim-roof" role="img" data-i18n-aria="rfAria"></canvas></div>
+        <p class="scope-eq" data-i18n="rfEq"></p>
+        <div class="scope-foot">
+          <label class="ctl ctl-sel"><span data-i18n="rfKernel"></span><select id="rf-k"></select></label>
+          <label class="ctl"><span data-i18n="rfBw"></span><input type="range" id="rf-w" min="50" max="1000" step="10" value="320"><span class="ctl-v" id="rf-w-v"></span></label>
+          <div class="ro"><span class="ro-k">I (flop/B)</span><span class="ro-v" id="rf-i"></span></div>
+          <div class="ro"><span class="ro-k">I*</span><span class="ro-v" id="rf-x"></span></div>
+          <div class="ro"><span class="ro-k" data-i18n="rfBoundK"></span><span class="ro-v" id="rf-o"></span></div>
+          <div class="ro"><span class="ro-k" data-i18n="rfRegK"></span><span class="ro-v" id="rf-r"></span></div>
+        </div>
+        <p class="scope-desc" data-i18n="rfDesc"></p>
+      </figure>
+      <div class="cta-row">
+        <a href="https://github.com/ORDNAV/math-physics-notes/blob/main/harness_gpu_course.html" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="featCta"></span><span class="arw">↗</span></a>
+        <span class="post-note" data-i18n="featNote"></span>
+      </div>
+    </div>
+  </article>
+</div></section>
+
 <section class="about"><div class="wrap">
-  <div class="section-head"><span class="sec-no">01</span><h2 data-i18n="aboutHeading"></h2><span class="sec-rule"></span></div>
+  <div class="section-head"><span class="sec-no">03</span><h2 data-i18n="aboutHeading"></h2><span class="sec-rule"></span></div>
   <div class="about-grid">
     <p data-i18n="aboutP1"></p>
     <p data-i18n="aboutP2"></p>
   </div>
+  <div class="stats" id="stats"></div>
   <div class="about-more">
     <a href="about.html" class="link-arrow"><span data-i18n="aboutMoreLink"></span><span class="arw">→</span></a>
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
-  <div class="section-head"><span class="sec-no">02</span><h2 data-i18n="expHeading"></h2><span class="sec-rule"></span></div>
-  <div class="exp-skills-grid">
-    <div class="timeline" id="timeline"></div>
-    <div class="skills-panel" id="skills-panel"></div>
-  </div>
+<section id="projects"><div class="wrap">
+  <div class="section-head"><span class="sec-no">04</span><h2 data-i18n="projectsHeading"></h2><span class="sec-rule"></span></div>
+  <div class="pfilter" id="pfilter" role="group"></div>
+  <div class="pgrid" id="project-grid"></div>
 </div></section>
 
-<section id="projects"><div class="wrap">
-  <div class="section-head"><span class="sec-no">03</span><h2 data-i18n="projectsHeading"></h2><span class="sec-rule"></span></div>
-  <div class="projects-parallel">
-    <div class="parallel-col tech-col">
-      <div class="col-heading" data-i18n="industrialLabel"></div>
-      <div id="industrial-list"></div>
-      <div class="col-heading" data-i18n="academicLabel"></div>
-      <div id="academic-list"></div>
-    </div>
-    <div class="parallel-col neuro-col">
-      <div class="col-heading" data-i18n="neuroLabel"></div>
-      <div id="neuro-list"></div>
-    </div>
-  </div>
+<section id="experience"><div class="wrap">
+  <div class="section-head"><span class="sec-no">05</span><h2 data-i18n="expHeading"></h2><span class="sec-rule"></span></div>
+  <div class="xp" id="xp"></div>
+  <div class="skills-grid" id="skills-panel"></div>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <div class="section-head"><span class="sec-no">06</span><h2 data-i18n="notesHeading"></h2><span class="sec-rule"></span></div>
+  <p class="notes-intro" data-i18n="notesIntro"></p>
+  <div class="notes-grid" id="notes-list"></div>
 </div></section>
 
 <section id="background"><div class="wrap">
-  <div class="section-head"><span class="sec-no">04</span><h2 data-i18n="backgroundHeading"></h2><span class="sec-rule"></span></div>
-  <div class="grid-2">
-    <div class="list-block"><h4 data-i18n="educationLabel"></h4><div id="education-list"></div></div>
-    <div class="list-block"><h4 data-i18n="languagesLabel"></h4><div id="languages-list"></div></div>
-  </div>
+  <div class="section-head"><span class="sec-no">07</span><h2 data-i18n="backgroundHeading"></h2><span class="sec-rule"></span></div>
+  <div class="edu-grid" id="education-list"></div>
+  <h4 class="sub-h" data-i18n="languagesLabel"></h4>
+  <div class="lang-grid" id="languages-list"></div>
 </div></section>
 
 <footer id="contact"><div class="wrap">
@@ -108,5 +174,6 @@
 
 <script src="content.js"></script>
 <script src="app.js"></script>
+<script src="sims.js"></script>
 </body>
 </html>

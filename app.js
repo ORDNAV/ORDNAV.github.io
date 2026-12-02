@@ -1,46 +1,111 @@
 /* ============================================================
-   Gerónimo Ordóñez Navarro — shared render + logic.
+   Gerónimo Ordóñez Navarro · shared render + logic.
    Content object C lives in content.js (load it BEFORE this).
    Every render is guarded so this file drives index.html and
    about.html. Plain JS, no framework. No em dashes anywhere.
    ============================================================ */
 
-let currentLang='es';
+let currentLang='es',pFilter='all',xpSel=0;
 const $=id=>document.getElementById(id);
 
-/* ---------- project card ---------- */
-function pcardHTML(p,extra){
+/* ---------- project card with a procedural signature strip ---------- */
+function pcardHTML(p,kind,more,rl){
   const live=/producci|production/i.test(p.badge)?' is-live':'';
-  return `<div class="pcard${live}">
-    <div class="pcard-head">
-      <h3>${p.title}${p.subtitle?`<span class="psub">${p.subtitle}</span>`:''}</h3>
-      <span class="badge">${p.badge}</span>
+  return `<article class="pcard k-${kind}${live}" data-kind="${kind}">
+    <canvas class="pc-sig" data-kind="${kind}" data-seed="${p.title.replace(/"/g,'')}" aria-hidden="true"></canvas>
+    <div class="pc-in">
+      <div class="pcard-head">
+        <h3>${p.title}${p.subtitle?`<span class="psub">${p.subtitle}</span>`:''}</h3>
+        <span class="badge">${p.badge}</span>
+      </div>
+      <p class="problem">${p.problem}</p>
+      <div class="stack-tags">${p.stack.map(s=>`<span class="stack-tag">${s}</span>`).join('')}${p.techBadge?`<span class="tech-badge"><span class="mark"></span>${p.techBadge}</span>`:''}</div>
+      <details><summary>${more}</summary>
+        <ul class="pcard-highlights">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
+        ${p.roadmap?`<div class="roadmap-box"><span class="rm-label">${rl}</span><ul>${p.roadmap.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
+        ${p.repoUrl?`<a class="repo-link" href="${p.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>`:''}
+      </details>
     </div>
-    <p class="problem">${p.problem}</p>
-    <ul class="pcard-highlights">${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
-    <div class="stack-tags">${p.stack.map(s=>`<span class="stack-tag">${s}</span>`).join('')}${p.techBadge?`<span class="tech-badge"><span class="mark"></span>${p.techBadge}</span>`:''}</div>
-    ${p.roadmap?`<div class="roadmap-box"><span class="rm-label">${extra.rl}</span><ul>${p.roadmap.map(r=>`<li>${r}</li>`).join('')}</ul></div>`:''}
-  </div>`;
+  </article>`;
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rnd(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* Each card gets a strip drawn from its title: spike raster for neural
+   work, interfering waves for R&D, point-cloud terrain for industrial. */
+function drawSigs(){
+  document.querySelectorAll('canvas.pc-sig').forEach(cv=>{
+    const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;
+    const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+    const R=rnd(hash(cv.dataset.seed)),k=cv.dataset.kind;
+    if(k==='neuro'){
+      x.fillStyle='#5CC8DC';const rows=7,bursts=[R()*w,R()*w,R()*w];
+      for(let r=0;r<rows;r++){const y=9+r*(h-18)/(rows-1);let t=R()*20;
+        while(t<w){const near=bursts.some(b=>Math.abs(b-t)<26);x.globalAlpha=near?.95:.4;x.fillRect(t,y-2.5,1.4,5);t+=near?3+R()*7:10+R()*46}}
+    }else if(k==='rd'){
+      const f1=.02+R()*.03,f2=.05+R()*.05,p1=R()*6,p2=R()*6,c=w*(.3+R()*.4);
+      for(let q=0;q<2;q++){x.globalAlpha=q?.95:.28;x.strokeStyle='#DDBB82';x.lineWidth=q?1.5:1;x.beginPath();
+        for(let i=0;i<=w;i+=2){const e=Math.exp(-Math.pow((i-c)/(w*.28),2)),
+          y=h/2+(Math.sin(i*f1+p1)+Math.sin(i*f2+p2)*.5)*h*.26*(q?e+.12:.55);
+          if(i)x.lineTo(i,y);else x.moveTo(i,y)}
+        x.stroke()}
+    }else{
+      x.fillStyle='#B4BFD2';const f=[.008+R()*.01,.03+R()*.02,.09+R()*.05],p=[R()*6,R()*6,R()*6];
+      for(let layer=0;layer<5;layer++){x.globalAlpha=.22+layer*.17;
+        for(let i=0;i<w;i+=3+R()*3){const y=h*.4+layer*5+(Math.sin(i*f[0]+p[0]+layer*.4)*.5+Math.sin(i*f[1]+p[1])*.25+Math.sin(i*f[2]+p[2])*.1)*h*.36;x.fillRect(i,y,1.4,1.4)}}
+    }
+    x.globalAlpha=1;
+  });
+}
+function applyFilter(){
+  document.querySelectorAll('#project-grid .pcard').forEach(c=>{c.hidden=!(pFilter==='all'||c.dataset.kind===pFilter)});
+  document.querySelectorAll('#pfilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===pFilter?'true':'false'));
+  drawSigs();
+}
+
+function eduHTML(list){return list.map(e=>{const parts=e.secondary.split(' · '),yr=parts.pop();
+  return `<div class="edu"><span class="edu-y">${yr}</span><div class="edu-t">${e.primary}</div><div class="edu-i">${parts.join(' · ')}</div></div>`}).join('')}
+function langHTML(list){return list.map(l=>`<div class="lng"><div class="lng-top"><span class="lng-n">${l.primary}</span><span class="lng-s">${l.secondary}</span></div><div class="lng-bar">${[1,2,3,4,5,6].map(i=>`<i class="${i<=l.lvl?'on':''}"></i>`).join('')}</div></div>`).join('')}
+
+/* ---------- experience: selectable rail + detail panel ---------- */
+function renderXp(d){
+  const el=$('xp');if(!el)return;
+  const order=d.jobs.map((j,i)=>i).reverse(),j=d.jobs[xpSel];
+  el.innerHTML=`<div class="xp-rail" role="tablist">${order.map(i=>{const q=d.jobs[i];
+    return `<button role="tab" class="xp-node${q.current?' current':''}" aria-selected="${i===xpSel}" data-i="${i}"><span class="xp-dot"></span><span class="xp-d">${q.dates}</span><span class="xp-c">${q.company.split(' · ')[0]}</span></button>`}).join('')}</div>
+  <div class="xp-panel" role="tabpanel"><div class="xp-head"><h3>${j.title}</h3><span class="xp-meta">${j.company} · ${j.dates}</span></div>
+    <ul class="xp-bullets">${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>`;
+  el.querySelectorAll('.xp-node').forEach(b=>b.addEventListener('click',()=>{xpSel=+b.dataset.i;renderXp(C[currentLang])}));
+  const act=el.querySelector('[aria-selected="true"]'),rail=el.querySelector('.xp-rail');
+  if(act&&rail.scrollWidth>rail.clientWidth)rail.scrollLeft=act.offsetLeft-rail.clientWidth/2+act.offsetWidth/2;
 }
 
 function renderIndex(lang){
   const d=C[lang];
-  if($('timeline'))$('timeline').innerHTML=d.jobs.map(j=>`
-    <div class="tl-item${j.current?' current':''}">
-      <div class="tl-title">${j.title}</div>
-      <div class="tl-company">${j.company}</div>
-      <div class="tl-dates">${j.dates}</div>
-      <ul class="tl-bullets">${j.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
-    </div>`).join('');
+  renderXp(d);
   if($('skills-panel'))$('skills-panel').innerHTML=d.skillGroups.map(g=>`
-    <div class="sp-heading">${g.label}</div>
-    <div class="chip-grid">${g.items.map(i=>`<span class="chip${g.accents.includes(i)?' accent':''}">${i}</span>`).join('')}</div>`).join('');
+    <div class="sk"><div class="sp-heading">${g.label}</div>
+    <div class="chip-grid">${g.items.map(i=>`<span class="chip${g.accents.includes(i)?' accent':''}">${i}</span>`).join('')}</div></div>`).join('');
   const rl=lang==='es'?'En construcción sobre este núcleo':'Building on this core';
-  if($('industrial-list'))$('industrial-list').innerHTML=d.industrial.map(p=>pcardHTML(p,{rl})).join('');
-  if($('academic-list'))$('academic-list').innerHTML=d.academic.map(p=>pcardHTML(p,{rl})).join('');
-  if($('neuro-list'))$('neuro-list').innerHTML=d.neuro.map(p=>pcardHTML(p,{rl})).join('');
-  if($('education-list'))$('education-list').innerHTML=d.education.map(e=>`<div class="list-item"><div class="primary">${e.primary}</div><div class="secondary">${e.secondary}</div></div>`).join('');
-  if($('languages-list'))$('languages-list').innerHTML=d.languages.map(l=>`<div class="list-item"><div class="primary">${l.primary}</div><div class="secondary">${l.secondary}</div></div>`).join('');
+  if($('project-grid')){
+    const groups=[['neuro',d.neuro,d.neuroLabel],['rd',d.academic,d.academicLabel],['ind',d.industrial,d.industrialLabel]];
+    $('project-grid').innerHTML=groups.map(g=>g[1].map(p=>pcardHTML(p,g[0],d.pMore,rl)).join('')).join('');
+    const total=groups.reduce((n,g)=>n+g[1].length,0);
+    $('pfilter').innerHTML=[['all',d.pAll,total]].concat(groups.map(g=>[g[0],g[2],g[1].length])).map(f=>`<button data-f="${f[0]}" class="pf k-${f[0]}"><span class="pf-dot"></span>${f[1]}<span class="pf-n">${f[2]}</span></button>`).join('');
+    $('pfilter').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{pFilter=b.dataset.f;applyFilter()}));
+    applyFilter();
+  }
+  if($('feat-nums'))$('feat-nums').innerHTML=d.featNums.map(s=>`<div class="pn"><span class="pn-n">${s.n}</span><span class="pn-t">${s.t}</span></div>`).join('');
+  if($('feat-tags'))$('feat-tags').innerHTML=d.featTags.map(t=>`<span class="chip">${t}</span>`).join('');
+  if($('feat-parts'))$('feat-parts').innerHTML=d.featParts.map(p=>`<li><strong>${p.h}</strong><span>${p.t}</span></li>`).join('');
+  const rk=$('rf-k');
+  if(rk){const keep=rk.selectedIndex<0?1:rk.selectedIndex;rk.innerHTML=d.rfKernels.map((k,i)=>`<option value="${i}">${k}</option>`).join('');rk.selectedIndex=keep;
+    rk.dataset.band=d.rfBand;rk.dataset.arith=d.rfArith;rk.dispatchEvent(new Event('change'));}
+  if($('stats'))$('stats').innerHTML=d.stats.map(s=>`<div class="stat"><span class="stat-n">${s.n}</span><span class="stat-t">${s.t}</span></div>`).join('');
+  if($('education-list'))$('education-list').innerHTML=eduHTML(d.education);
+  if($('notes-list'))$('notes-list').innerHTML=d.notes.map(n=>`<a class="note" href="https://github.com/ORDNAV/math-physics-notes/blob/HEAD/${n.f}" target="_blank" rel="noopener"><span class="note-k">${n.k}</span><span class="note-t">${n.t}</span><span class="arw">↗</span></a>`).join('');
+  if($('languages-list'))$('languages-list').innerHTML=langHTML(d.languages);
 }
 
 function renderAbout(lang){
@@ -53,10 +118,10 @@ function renderAbout(lang){
       <ul class="principles">${d.principles.map(p=>`<li><span class="p-num">${p.n}</span><strong>${p.strong}</strong> ${p.text}</li>`).join('')}</ul>`;
   }
   if($('side-now'))$('side-now').innerHTML=`<h4>${d.nowLabel}</h4><div class="now">${d.nowText}</div>`;
-  if($('side-facts'))$('side-facts').innerHTML=`<h4>${d.factsLabel}</h4><ul>${d.facts.map(f=>`<li><span class="lab">${f.lab}</span><span class="val">${f.val}</span></li>`).join('')}</ul>`;
-  if($('side-focus'))$('side-focus').innerHTML=`<h4>${d.focusLabel}</h4><ul>${d.focus.map(f=>`<li>${f}</li>`).join('')}</ul>`;
-  if($('edu-list-a'))$('edu-list-a').innerHTML=d.education.map(e=>`<div class="list-item"><div class="primary">${e.primary}</div><div class="secondary">${e.secondary}</div></div>`).join('');
-  if($('lang-list-a'))$('lang-list-a').innerHTML=d.languages.map(l=>`<div class="list-item"><div class="primary">${l.primary}</div><div class="secondary">${l.secondary}</div></div>`).join('');
+  if($('side-facts'))$('side-facts').innerHTML=`<h4>${d.factsLabel}</h4><ul>${d.facts.map(f=>`<li><span class="fact-k">${f.lab}</span><span class="fact-v">${f.val}</span></li>`).join('')}</ul>`;
+  if($('side-focus'))$('side-focus').innerHTML=`<h4>${d.focusLabel}</h4><div class="chip-grid">${d.focus.map(f=>`<span class="chip accent">${f}</span>`).join('')}</div>`;
+  if($('edu-list-a'))$('edu-list-a').innerHTML=eduHTML(d.education);
+  if($('lang-list-a'))$('lang-list-a').innerHTML=langHTML(d.languages);
 }
 
 function setLang(lang){
@@ -68,6 +133,12 @@ function setLang(lang){
     const v=C[lang][el.getAttribute('data-i18n')];
     if(typeof v==='string')el.textContent=v;
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const v=C[lang][el.getAttribute('data-i18n-aria')];
+    if(typeof v==='string')el.setAttribute('aria-label',v);
+  });
+  const ms=$('ml-state');
+  if(ms){ms.dataset.rest=C[lang].mlRest;ms.dataset.spiking=C[lang].mlSpiking;ms.dataset.k='';}
   renderIndex(lang);
   renderAbout(lang);
   try{localStorage.setItem('gon-lang',lang);}catch(e){}
@@ -79,36 +150,5 @@ function setLang(lang){
   setLang(saved==='en'?'en':'es');
 })();
 
-/* ============================================================
-   Spiking neural network — live background simulation (hero).
-   Only runs where #nn-canvas exists. Neutral grey palette at
-   low opacity so it reads as texture, not decoration.
-   ============================================================ */
-(function(){
-  const canvas=document.getElementById('nn-canvas');
-  if(!canvas)return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const ctx=canvas.getContext('2d');
-  let W,H,dpr;const NODES=[],EDGES=[],SPIKES=[];const NC=55,ED=180;
-
-  function resize(){dpr=window.devicePixelRatio||1;W=canvas.parentElement.offsetWidth;H=canvas.parentElement.offsetHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-  function init(){
-    NODES.length=0;EDGES.length=0;SPIKES.length=0;
-    for(let i=0;i<NC;i++)NODES.push({x:Math.random()*W,y:Math.random()*H,r:2+Math.random()*2.5,vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.12,firing:0});
-    for(let i=0;i<NODES.length;i++)for(let j=i+1;j<NODES.length;j++){const dx=NODES[i].x-NODES[j].x,dy=NODES[i].y-NODES[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<ED)EDGES.push({a:i,b:j,d})}
-  }
-  window.addEventListener('resize',()=>{resize();init()});
-  resize();init();
-
-  let lastSpike=0;
-  function frame(t){
-    ctx.clearRect(0,0,W,H);
-    NODES.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;n.firing=Math.max(0,n.firing-.015)});
-    EDGES.forEach(e=>{const a=NODES[e.a],b=NODES[e.b],bright=Math.max(a.firing,b.firing);ctx.strokeStyle=`rgba(120,120,130,${.15+bright*.35})`;ctx.lineWidth=.5+bright*1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
-    if(t-lastSpike>600+Math.random()*800){lastSpike=t;const si=Math.floor(Math.random()*NODES.length);NODES[si].firing=1;const vis=new Set([si]),q=[si];let d=0;while(q.length&&d<6){const nx=[];q.forEach(ni=>{EDGES.forEach(e=>{let nb=-1;if(e.a===ni&&!vis.has(e.b))nb=e.b;if(e.b===ni&&!vis.has(e.a))nb=e.a;if(nb>=0){vis.add(nb);nx.push(nb);SPIKES.push({from:ni,to:nb,progress:0,speed:.012+Math.random()*.008})}})});q.length=0;q.push(...nx);d++}}
-    for(let i=SPIKES.length-1;i>=0;i--){const s=SPIKES[i];s.progress+=s.speed;if(s.progress>=1){NODES[s.to].firing=1;SPIKES.splice(i,1);continue}const a=NODES[s.from],b=NODES[s.to],x=a.x+(b.x-a.x)*s.progress,y=a.y+(b.y-a.y)*s.progress;ctx.fillStyle=`rgba(100,110,120,${.5+.3*Math.sin(s.progress*Math.PI)})`;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()}
-    NODES.forEach(n=>{const g=n.firing;if(g>.01){ctx.fillStyle=`rgba(100,110,120,${g*.2})`;ctx.beginPath();ctx.arc(n.x,n.y,n.r+g*5,0,Math.PI*2);ctx.fill()}ctx.fillStyle=`rgba(100,110,120,${.25+g*.3})`;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill()});
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
+let sigRz;window.addEventListener('resize',()=>{clearTimeout(sigRz);sigRz=setTimeout(drawSigs,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawSigs);
