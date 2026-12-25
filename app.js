@@ -152,3 +152,14 @@ function setLang(lang){
 
 let sigRz;window.addEventListener('resize',()=>{clearTimeout(sigRz);sigRz=setTimeout(drawSigs,150)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawSigs);
+
+/* ---------- contador de visitas (abacus.jasoncameron.dev, sin cookies ni datos personales) ---------- */
+(function count(){
+  if(location.hostname!=='ordnav.github.io'||navigator.webdriver)return;
+  const api='https://abacus.jasoncameron.dev/hit/ordnav-github-io/';
+  const hit=k=>{try{fetch(api+k,{keepalive:true}).catch(()=>{})}catch(e){}};
+  hit(/about/.test(location.pathname)?'vistas-about':'vistas-inicio');
+  let nueva=true;
+  try{nueva=!sessionStorage.getItem('v');sessionStorage.setItem('v','1')}catch(e){}
+  if(nueva)hit('visitas');
+})();
