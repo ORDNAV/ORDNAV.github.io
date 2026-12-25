@@ -131,7 +131,7 @@ function setLang(lang){
   if(bn)bn.classList.toggle('active',lang==='en');
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const v=C[lang][el.getAttribute('data-i18n')];
-    if(typeof v==='string')el.textContent=v;
+    if(typeof v==='string'){if(v.indexOf('<a ')>-1)el.innerHTML=v;else el.textContent=v}
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
     const v=C[lang][el.getAttribute('data-i18n-aria')];

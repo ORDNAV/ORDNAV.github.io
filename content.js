@@ -52,17 +52,17 @@ notes:[
 
 navHome:"Inicio",navProjects:"Proyectos",navAbout:"Perfil",navContact:"Contacto",navEditorial:"Versión editorial ↗",navConnectome:"Conectoma 3D ↗",
 /* --- hero (index) --- */
-eyebrow:"Sistemas neuronales · Simulación · Gemelos digitales",
+eyebrow:"Motores 3D · Gemelos digitales · Sistemas neuronales",
 heroName:"Gerónimo Ordóñez Navarro",
-heroTagline:"Ingeniero en mecatrónica con base en neurociencia de sistemas y física computacional. Modelo y simulo sistemas neuronales, construyo gemelos digitales 3D y llevo machine learning a datos reales (190M+ puntos LiDAR). La red de impulsos de esta página se está integrando en este momento.",
-metaFocusK:"Enfoque",metaFocusV:"Neural Systems · ML",
+heroTagline:"CTO en Acabados Iberana, donde dirijo MatPro3D. Ingeniero en mecatrónica con base en neurociencia de sistemas y física computacional: construyo motores gráficos y gemelos digitales 3D, modelo sistemas neuronales y llevo machine learning a datos reales (191M de puntos LiDAR). La red de impulsos de esta página se está integrando en este momento.",
+metaFocusK:"Enfoque",metaFocusV:"Motores 3D · Gemelos digitales · ML",
 metaBaseK:"Base",metaBaseV:"CDMX / Querétaro",
 metaStatusK:"Estado",metaStatusV:"Abierto a colaboraciones",
 ctaProjects:"Proyectos",ctaContact:"Escribir un correo",
 /* --- about (index intro) --- */
 aboutHeading:"Sobre mí",
-aboutP1:"Elegí estudiar neurociencia de sistemas porque quería entender cómo se organizan y computan los sistemas neurales, biológicos y artificiales. Eso me llevó a construir redes neuronales desde la tesis de licenciatura, a especializarme en ecuaciones diferenciales y mecánica hamiltoniana como lenguaje de modelado, y a diseñar mi propio motor de simulación física distribuida. La ingeniería en mecatrónica fue el vehículo formal; la neurociencia, la física y el machine learning son las herramientas que elegí dominar.",
-aboutP2:"En paralelo, llevo ocho años trabajando con datos en producción: desde análisis electoral y georreferenciación hasta pipelines geoespaciales que procesan más de 190 millones de puntos. Esa experiencia de hacer que los sistemas funcionen a la escala real, no solo en el paper, es lo que distingue mi trabajo de investigación pura.",
+aboutP1:"Soy CTO en <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a>, donde dirijo MatPro3D: una plataforma nativa en 3D para el ciclo completo de una obra, desarrollada en conjunto por Acabados Iberana y por mí. Su base es un motor gráfico para CAD con núcleo geométrico exacto, cuyos fundamentos están comprobados con demostración formal en Lean 4. En paralelo investigo gemelos digitales neuromórficos, redes neuronales con restricciones físicas para cómputo cuántico y simulación diferenciable.",
+aboutP2:"Llegué aquí desde la neurociencia de sistemas: construí redes neuronales desde la tesis de licenciatura y adopté las ecuaciones diferenciales y la mecánica hamiltoniana como lenguaje de modelado. La ingeniería en mecatrónica me dio hardware y control. Llevo ocho años con datos en producción, desde análisis electoral hasta reconstrucción neuronal de superficies sobre 191 millones de puntos LiDAR y una suite LiDAR + GNSS para UAV.",
 aboutMoreLink:"Leer el perfil completo",
 expHeading:"Experiencia y Stack",
 projectsHeading:"Proyectos",industrialLabel:"Industrial",academicLabel:"I+D",neuroLabel:"Sistemas neuronales",
@@ -73,7 +73,7 @@ emailLabel:"Correo",locationLabel:"Ubicación",footNote:"Sitio construido con HT
 pageEyebrow:"Perfil · versión extendida",
 backHome:"Volver al inicio",
 aboutTitle:"Un ingeniero que aprende sistemas modelándolos",
-aboutLede:"La versión larga: por qué elegí la neurociencia de sistemas, cómo terminé construyendo motores de simulación diferenciable, y qué busco resolver a continuación.",
+aboutLede:"La versión larga: por qué elegí la neurociencia de sistemas, cómo terminé construyendo motores gráficos y de simulación, y qué busco resolver a continuación.",
 aboutLong:[
  {no:"01",h:"Cómo pienso los sistemas",paras:[
   "Me interesa una sola pregunta, formulada de muchas maneras: cómo un sistema (biológico, físico o artificial) organiza información y la convierte en comportamiento. Elegí la neurociencia de sistemas como punto de entrada porque es donde esa pregunta se vuelve concreta: neuronas reales, dinámicas medibles y una brecha honesta entre lo que observamos y lo que sabemos modelar.",
@@ -88,8 +88,9 @@ aboutLong:[
   "Esa doble vida importa: sé lo que cuesta que un modelo sobreviva al contacto con datos sucios, memoria finita y plazos reales. La investigación me enseñó a preguntar bien; la ingeniería en producción me enseñó a entregar. Trato de no soltar ninguna de las dos."
  ]},
  {no:"04",h:"Lo que estoy construyendo",paras:[
-  "Mi proyecto central es MODiPhy, un motor de simulación física modular y distribuido escrito sobre JAX, Equinox y Diffrax, que corre en un cluster de cómputo que armé en casa. La idea es un núcleo diferenciable donde la física (ecuaciones diferenciales neuronales, mecánica hamiltoniana) sea aprendible de extremo a extremo, no cableada a mano.",
-  "El roadmap apunta a dos frentes que me obsesionan: machine learning cuántico y simulación en neurociencia computacional. Construir la infraestructura yo mismo, orquestador y workers incluidos, no es masoquismo: es la única forma que conozco de entender un sistema de verdad.",
+  "Como CTO de <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a> dirijo MatPro3D, una plataforma nativa en 3D para el ciclo completo de una obra: diseño, catálogo de proveedores, venta, seguimiento de obra, postventa y mantenimiento sobre un mismo modelo. Es un trabajo conjunto de Acabados Iberana y mío. Su base es un motor gráfico para CAD cuyo núcleo geométrico decide interferencias, contactos y cotas de forma exacta; reúne topología, geometría diferencial y geometría computacional, y sus fundamentos están comprobados en Lean 4 con Mathlib.",
+  "En investigación, mi proyecto central es MODiPhy, un motor de simulación física modular y distribuido escrito sobre JAX, Equinox y Diffrax, que corre en un cluster de cómputo que armé en casa. La idea es un núcleo diferenciable donde la física (ecuaciones diferenciales neuronales, mecánica hamiltoniana) sea aprendible de extremo a extremo, no cableada a mano.",
+  "El roadmap apunta a dos frentes que me obsesionan: machine learning cuántico y gemelos digitales neuromórficos, con redes de impulsos sobre el mismo motor. Construir la infraestructura yo mismo, orquestador y workers incluidos, no es masoquismo: es la única forma que conozco de entender un sistema de verdad.",
   "Desde 2026 desarrollo además una plataforma propia de gemelos digitales 3D. La geometría y la topología se generan en Python, la ingeniería se calcula en R y el entregable es un visor 3D en un solo archivo HTML que funciona sin conexión. La he aplicado a obra, a producto y a infraestructura eléctrica e hídrica sobre sitios simulados."
  ]},
  {no:"05",h:"Hacia dónde voy",paras:[
@@ -105,16 +106,16 @@ principles:[
  {n:"04",strong:"Cruzar disciplinas a propósito.",text:"las mejores ideas suelen venir de mover una herramienta de un campo a otro."}
 ],
 nowLabel:"En curso",
-nowText:"CTO en Acabados Iberana. En paralelo desarrollo una plataforma propia de gemelos digitales 3D y MODiPhy (motor de simulación diferenciable).",
+nowText:"CTO en <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a>, a cargo de MatPro3D y de su motor gráfico para CAD nativo en 3D. En paralelo: gemelos digitales neuromórficos y MODiPhy (motor de simulación diferenciable).",
 factsLabel:"Datos rápidos",
 facts:[
  {lab:"Base",val:"CDMX / Querétaro"},
- {lab:"Enfoque",val:"Gemelos digitales · ML · Simulación"},
+ {lab:"Enfoque",val:"Motores 3D · Gemelos digitales · ML"},
  {lab:"Experiencia",val:"8 años con datos en producción"},
- {lab:"Escala",val:"190M+ puntos LiDAR"}
+ {lab:"Escala",val:"191M de puntos LiDAR"}
 ],
 focusLabel:"Áreas de interés",
-focus:["Gemelos digitales 3D","Simulación diferenciable","Neurociencia computacional","Machine learning cuántico","Sistemas geoespaciales"],
+focus:["Motores gráficos y CAD 3D","Gemelos digitales 3D","Verificación formal","Simulación diferenciable","Ingeniería neuromórfica","Machine learning cuántico","Sistemas geoespaciales"],
 education:[
   {primary:"Lic. en Ingeniería en Mecatrónica",secondary:"Universidad Anáhuac México · 2024"},
   {primary:"Diplomado en Ciencias de Datos",secondary:"IIMAS · UNAM · 2026"},
@@ -123,7 +124,7 @@ education:[
 ],
 languages:[{primary:"Español",secondary:"Nativo",lvl:6},{primary:"Inglés",secondary:"Bilingüe · CAE C1",lvl:5},{primary:"Francés",secondary:"Intermedio · DELF A2",lvl:2}],
 jobs:[
-  {title:"Chief Technology Officer (CTO)",company:"Acabados Iberana",dates:"Sept 2026 - Actual",current:true,bullets:["Diseño del sistema tecnológico corporativo: ERP, metodología de desarrollo de software e incorporación de IA","Sistema de gestión integrado ISO 9001 + ISO/IEC 27001 para obra, diseño de producto y manufactura","Auditoría y automatización de datos sobre Google Workspace y GCP (Apps Script, Cloud Run, BigQuery)","Aplicación de gemelos digitales 3D a producto y obra"]},
+  {title:"Chief Technology Officer (CTO)",company:"Acabados Iberana",dates:"Sept 2026 - Actual",current:true,bullets:["Diseño del sistema tecnológico corporativo: ERP, metodología de desarrollo de software e incorporación de IA","Sistema de gestión integrado ISO 9001 + ISO/IEC 27001 para obra, diseño de producto y manufactura","Auditoría y automatización de datos sobre Google Workspace y GCP (Apps Script, Cloud Run, BigQuery)","MatPro3D: dirección del diseño y desarrollo de la plataforma nativa en 3D y de su motor gráfico para CAD","Aplicación de gemelos digitales 3D a producto y obra"]},
   {title:"Desarrollador Geoespacial",company:"Traxión",dates:"May - Ago 2026",bullets:["Sistema de monitoreo en tiempo real para alertas de rutas y reportes de calidad","Recálculo de rutas para afinado de cotizaciones y pagos","Ingeniería de datos geoespaciales e integración de APIs","Stack: Python, SQL, PowerShell, PHP, Java, Angular, AWS RDS, AWS S3, Docker"]},
   {title:"Arquitecto en Soluciones Geoespaciales",company:"GeoEarth",dates:"Sept 2025 - May 2026",bullets:["Integración de suite de sensores acoplados: GNSS Trimble Applanix + LiDAR Hesai para prototipo montado en UAV, con procesamiento de nube de puntos en tiempo real (montaje, calibración y pipeline en Ubuntu 22.04)","Simulación dinámica en ROS2 de sistema LiDAR + cámara: configuración de nodos y visualización en RViz","Diseño de sistema LSTM en R para predicción de temperatura (datos climatológicos desde 1950, imputación de ciclos estacionales); integrado a red IoT (Raspberry Pi, 3 nodos LoRa) para automatizar ventilación","Robot pipe crawler (Raspberry Pi 5, AI HAT, YOLOv8) para inspección autónoma de tuberías","Procesamiento de imágenes Sentinel-2 e imputación de datos en R; nubes de puntos LiDAR con TerraScan y CloudCompare; vuelo RPAS con UgCS","Gemelos Digitales Industriales (NVIDIA Omniverse, TerraExplorer). Modelado de contaminantes WRF + CALPUFF","QMS completo para certificación ISO 9001:2015 · QA Leader: toda la documentacion y capacitaciones del equipo"]},
   {title:"Líder de equipo Maker",company:"Aerobot Summer Camp · CDMX",dates:"Verano 2025",bullets:["Gestión de actividades pedagógicas de robótica para niños de 7 a 17 años","Control de inventario y contacto con clientes y proveedores"]},
@@ -203,16 +204,16 @@ notes:[
 ],
 
 navHome:"Home",navProjects:"Projects",navAbout:"Profile",navContact:"Contact",navEditorial:"Editorial version ↗",navConnectome:"3D connectome ↗",
-eyebrow:"Neural systems · Simulation · Digital twins",
+eyebrow:"3D engines · Digital twins · Neural systems",
 heroName:"Gerónimo Ordóñez Navarro",
-heroTagline:"Mechatronics engineer grounded in systems neuroscience and computational physics. I model and simulate neural systems, build 3D digital twins, and take machine learning to real data (190M+ LiDAR points). The spiking network on this page is being integrated right now.",
-metaFocusK:"Focus",metaFocusV:"Neural Systems · ML",
+heroTagline:"CTO at Acabados Iberana, where I lead MatPro3D. Mechatronics engineer grounded in systems neuroscience and computational physics: I build graphics engines and 3D digital twins, model neural systems, and take machine learning to real data (191M LiDAR points). The spiking network on this page is being integrated right now.",
+metaFocusK:"Focus",metaFocusV:"3D engines · Digital twins · ML",
 metaBaseK:"Base",metaBaseV:"CDMX / Querétaro",
 metaStatusK:"Status",metaStatusV:"Open to collaborations",
 ctaProjects:"Projects",ctaContact:"Send an email",
 aboutHeading:"About",
-aboutP1:"I chose to study systems neuroscience because I wanted to understand how neural systems organize and compute, biological and artificial alike. That led me to build neural networks from my undergraduate thesis, to specialize in differential equations and Hamiltonian mechanics as a modeling language, and to design my own distributed physics simulation engine. Mechatronics engineering was the formal vehicle; neuroscience, physics, and machine learning are the tools I chose to master.",
-aboutP2:"In parallel, I've spent eight years working with data in production: from electoral analytics and georeferencing to geospatial pipelines processing over 190 million points. That experience of making systems work at real scale, not just on paper, is what sets my work apart from pure research.",
+aboutP1:"I am CTO at <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a>, where I lead MatPro3D: a native-3D platform for the full life cycle of a building project, developed jointly by Acabados Iberana and me. It is built on a CAD graphics engine with an exact geometric kernel, whose foundations are machine-checked in Lean 4. In parallel I do research on neuromorphic digital twins, physics-informed neural networks for quantum computing, and differentiable simulation.",
+aboutP2:"I came to this from systems neuroscience: I have built neural networks since my undergraduate thesis and adopted differential equations and Hamiltonian mechanics as a modeling language. Mechatronics engineering gave me hardware and control. I have spent eight years with data in production, from electoral analytics to neural surface reconstruction on 191 million LiDAR points and a LiDAR + GNSS suite for UAV.",
 aboutMoreLink:"Read the full profile",
 expHeading:"Experience & Stack",
 projectsHeading:"Projects",industrialLabel:"Industrial",academicLabel:"R&D",neuroLabel:"Neural systems",
@@ -222,7 +223,7 @@ emailLabel:"Email",locationLabel:"Location",footNote:"Built with plain HTML/CSS/
 pageEyebrow:"Profile · extended version",
 backHome:"Back to home",
 aboutTitle:"An engineer who learns systems by modeling them",
-aboutLede:"The long version: why I chose systems neuroscience, how I ended up building differentiable simulation engines, and what I want to solve next.",
+aboutLede:"The long version: why I chose systems neuroscience, how I ended up building graphics and simulation engines, and what I want to solve next.",
 aboutLong:[
  {no:"01",h:"How I think about systems",paras:[
   "I care about a single question, asked in many ways: how does a system (biological, physical, or artificial) organize information and turn it into behavior. I chose systems neuroscience as an entry point because that is where the question becomes concrete: real neurons, measurable dynamics, and an honest gap between what we observe and what we can model.",
@@ -237,8 +238,9 @@ aboutLong:[
   "That double life matters: I know what it costs for a model to survive contact with dirty data, finite memory, and real deadlines. Research taught me to ask well; production engineering taught me to ship. I try not to let go of either one."
  ]},
  {no:"04",h:"What I am building",paras:[
-  "My core project is MODiPhy, a modular, distributed physics simulation engine written on JAX, Equinox, and Diffrax, running on a compute cluster I built at home. The idea is a differentiable core where the physics (neural differential equations, Hamiltonian mechanics) is learnable end to end, not hand-wired.",
-  "The roadmap points at two fronts I am obsessed with: quantum machine learning and computational neuroscience simulation. Building the infrastructure myself, orchestrator and workers included, is not masochism: it is the only way I know to truly understand a system.",
+  "As CTO of <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a> I lead MatPro3D, a native-3D platform for the full life cycle of a building project: design, supplier catalog, sales, construction tracking, after-sales, and maintenance on a single model. It is joint work of Acabados Iberana and me. It is built on a CAD graphics engine whose geometric kernel decides clashes, contacts, and dimensions exactly; it brings together topology, differential geometry, and computational geometry, and its foundations are machine-checked in Lean 4 with Mathlib.",
+  "In research, my core project is MODiPhy, a modular, distributed physics simulation engine written on JAX, Equinox, and Diffrax, running on a compute cluster I built at home. The idea is a differentiable core where the physics (neural differential equations, Hamiltonian mechanics) is learnable end to end, not hand-wired.",
+  "The roadmap points at two fronts I am obsessed with: quantum machine learning and neuromorphic digital twins, with spiking networks on the same engine. Building the infrastructure myself, orchestrator and workers included, is not masochism: it is the only way I know to truly understand a system.",
   "Since 2026 I have also been developing my own 3D digital twin platform. Geometry and topology are generated in Python, the engineering is computed in R, and the deliverable is a 3D viewer in a single HTML file that works offline. I have applied it to construction sites, products, and electrical and water infrastructure on simulated sites."
  ]},
  {no:"05",h:"Where I am headed",paras:[
@@ -254,16 +256,16 @@ principles:[
  {n:"04",strong:"Cross disciplines on purpose.",text:"the best ideas usually come from moving a tool from one field into another."}
 ],
 nowLabel:"Currently",
-nowText:"CTO at Acabados Iberana. In parallel I am developing my own 3D digital twin platform and MODiPhy (differentiable simulation engine).",
+nowText:"CTO at <a href=\"https://iberana.com\" target=\"_blank\" rel=\"noopener\">Acabados Iberana</a>, leading MatPro3D and its native-3D CAD graphics engine. In parallel: neuromorphic digital twins and MODiPhy (differentiable simulation engine).",
 factsLabel:"Quick facts",
 facts:[
  {lab:"Base",val:"CDMX / Querétaro"},
- {lab:"Focus",val:"Digital twins · ML · Simulation"},
+ {lab:"Focus",val:"3D engines · Digital twins · ML"},
  {lab:"Experience",val:"8 years with data in production"},
- {lab:"Scale",val:"190M+ LiDAR points"}
+ {lab:"Scale",val:"191M LiDAR points"}
 ],
 focusLabel:"Areas of interest",
-focus:["3D digital twins","Differentiable simulation","Computational neuroscience","Quantum machine learning","Geospatial systems"],
+focus:["Graphics engines and 3D CAD","3D digital twins","Formal verification","Differentiable simulation","Neuromorphic engineering","Quantum machine learning","Geospatial systems"],
 education:[
   {primary:"B.Sc. in Mechatronics Engineering",secondary:"Universidad Anáhuac México · 2024"},
   {primary:"Diploma in Data Science",secondary:"IIMAS · UNAM · 2026"},
@@ -272,7 +274,7 @@ education:[
 ],
 languages:[{primary:"Spanish",secondary:"Native",lvl:6},{primary:"English",secondary:"Bilingual · CAE C1",lvl:5},{primary:"French",secondary:"Intermediate · DELF A2",lvl:2}],
 jobs:[
-  {title:"Chief Technology Officer (CTO)",company:"Acabados Iberana",dates:"Sept 2026 - Present",current:true,bullets:["Design of the corporate technology system: ERP, software development methodology, and AI adoption","Integrated ISO 9001 + ISO/IEC 27001 management system covering construction sites, product design, and manufacturing","Data auditing and automation on Google Workspace and GCP (Apps Script, Cloud Run, BigQuery)","Application of 3D digital twins to products and construction sites"]},
+  {title:"Chief Technology Officer (CTO)",company:"Acabados Iberana",dates:"Sept 2026 - Present",current:true,bullets:["Design of the corporate technology system: ERP, software development methodology, and AI adoption","Integrated ISO 9001 + ISO/IEC 27001 management system covering construction sites, product design, and manufacturing","Data auditing and automation on Google Workspace and GCP (Apps Script, Cloud Run, BigQuery)","MatPro3D: lead the design and development of the native-3D platform and its CAD graphics engine","Application of 3D digital twins to products and construction sites"]},
   {title:"Geospatial Developer",company:"Traxión",dates:"May - Aug 2026",bullets:["Real-time monitoring system for route alerts and quality reports","Route recalculation for quotation and payment refinement","Geospatial data engineering and API integration","Stack: Python, SQL, PowerShell, PHP, Java, Angular, AWS RDS, AWS S3, Docker"]},
   {title:"Geospatial Solutions Architect",company:"GeoEarth",dates:"Sept 2025 - May 2026",bullets:["Coupled sensor suite integration: GNSS Trimble Applanix + LiDAR Hesai for a UAV-mounted prototype with real-time point cloud processing (physical assembly, calibration, data pipeline on Ubuntu 22.04)","ROS2 dynamic simulation of LiDAR + camera system: node configuration and RViz visualization for prototype validation","Designed an LSTM model in R for temperature prediction (climatological data since 1950, seasonal-cycle imputation); integrated into an IoT network (Raspberry Pi, 3-node LoRa) to automate office ventilation","Pipe crawler robot (Raspberry Pi 5, AI HAT, YOLOv8) for autonomous pipeline inspection","Sentinel-2 imagery processing and data imputation in R; LiDAR point cloud processing with TerraScan and CloudCompare; RPAS drone operations with UgCS","Industrial Digital Twins (NVIDIA Omniverse, TerraExplorer). Contaminant modeling: WRF + CALPUFF","Full QMS for ISO 9001:2015 certification · QA Leader: all documentation and training rollout"]},
   {title:"Maker Team Leader",company:"Aerobot Summer Camp · CDMX",dates:"Summer 2025",bullets:["Managed robotics pedagogy for kids ages 7 to 17","Inventory control and client/supplier coordination"]},
